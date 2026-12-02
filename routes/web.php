@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PlayController;
 use App\Http\Controllers\PlayerController;
 use Illuminate\Support\Facades\Route;
 
@@ -28,5 +29,19 @@ Route::group([
     Route::put('/{player}', "update")->name('players.update');
     Route::delete('/{player}', "destroy")->name('players.destroy');
 });
+
+Route::group([
+    'prefix' => 'plays',
+    'controller' => PlayController::class,
+    ], function () {
+    Route::get('/', "index")->name('plays.index');
+    Route::get('/create', "create")->name('plays.create');
+    Route::post('/', "store")->name('plays.store');
+    Route::get('/{play}/edit', "edit")->name('plays.edit');
+    Route::get('/{play}/{player}', "show")->name('plays.show');
+    Route::put('/{play}', "update")->name('plays.update');
+    Route::delete('/{play}', "destroy")->name('plays.destroy');
+});
+
 
 //Route::resource('players', PlayerController::class);
