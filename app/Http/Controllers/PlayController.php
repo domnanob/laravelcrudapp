@@ -13,6 +13,9 @@ class PlayController extends Controller
     public function index()
     {
         //
+        return view('plays.index', [
+            'plays' => Play::all()
+        ]);
     }
 
     /**
@@ -21,6 +24,10 @@ class PlayController extends Controller
     public function create()
     {
         //
+        return view('plays.create', [
+            'players' => \App\Models\Player::all()
+        ]);
+
     }
 
     /**
@@ -29,7 +36,15 @@ class PlayController extends Controller
     public function store(Request $request)
     {
         //
-    }
+        $request->validate([
+            'player_id' => 'required|exists:players,id',
+            'kills' => 'required|integer|min:0',
+            'deaths' => 'required|integer|min:0',
+            'assists' => 'required|integer|min:0',
+        ]);
+
+        Play::create($request->all());
+        return redirect()->route('plays.index');}
 
     /**
      * Display the specified resource.
@@ -37,6 +52,7 @@ class PlayController extends Controller
     public function show(Play $play)
     {
         //
+        return view('plays.show', compact('play'));
     }
 
     /**
@@ -45,6 +61,7 @@ class PlayController extends Controller
     public function edit(Play $play)
     {
         //
+        return view('plays.edit', compact('play'));
     }
 
     /**
@@ -53,6 +70,12 @@ class PlayController extends Controller
     public function update(Request $request, Play $play)
     {
         //
+        $request->validate([
+            'player_id' => 'required|exists:players,id',
+            'kills' => 'required|integer|min:0',
+            'deaths' => 'required|integer|min:0',
+            'assists' => 'required|integer|min:0',
+        ]);
     }
 
     /**
@@ -61,5 +84,7 @@ class PlayController extends Controller
     public function destroy(Play $play)
     {
         //
+        $play->delete();
+        return redirect()->route('plays.index');
     }
 }
