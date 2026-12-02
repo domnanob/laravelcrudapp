@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Plays</h1>
+    <p>Welcome to the plays index page.</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Player ID</th>
+                <th>Kills</th>
+                <th>Deaths</th>
+                <th>Assists</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach ($plays as $play)
+                <tr>
+                    <td>{{ $play->player_id }}</td>
+                    <td>{{ $play->kills }}</td>
+                    <td>{{ $play->deaths }}</td>
+                    <td>{{ $play->assists }}</td>
+                    <td>
+                        <a href="{{ route('plays.show', $play) }}">View</a>
+                        <a href="{{ route('plays.edit', $play) }}">Edit</a>
+                        <form action="{{ route('plays.destroy', $play) }}" method="POST" style="display: inline;">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            @endforeach
+            <a href="{{ route('plays.create') }}">Create Play </a>
+        </tbody>
+    </table>
+</body>
+</html>

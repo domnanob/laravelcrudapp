@@ -17,14 +17,55 @@ class PlayerController extends Controller
             'players' => Player::all()
         ]);
     }
+    public function indexapi()
+    {
+        //
+        return response()->json(Player::all());
+    }
 
+    public function storeapi(Request $request)
+    {
+        //
+        $request->validate([
+            'name' => 'required',
+            'nation' => 'required|string|max:3',
+            'elo' => 'required|integer',
+        ]);
+
+        $player = Player::create($request->all());
+        return response()->json($player, 201);
+    }
+    public function showapi(Player $player) {
+    
+        return response()->json($player);
+    }
+
+    public function updateapi(Request $request, Player $player)
+    {
+        //
+        $request->validate([
+            'name' => 'required',
+            'nation' => 'required|string|max:3',
+            'elo' => 'required|integer',
+        ]);
+
+        $player->update($request->all());
+        return response()->json($player);
+    }
+
+    public function destroyapi(Player $player)
+    {
+        //
+        $player->delete();
+        return response()->json(null, 204);
+    }   
     /**
      * Show the form for creating a new resource.
      */
     public function create()
     {
         //
-        return view('players.create');
+        return view('players.create', ['players' => \App\Models\Player::all()]);
     }
 
     /**
